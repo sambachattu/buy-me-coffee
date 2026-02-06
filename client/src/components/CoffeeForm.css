@@ -1,0 +1,152 @@
+.coffee-form-container {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.coffee-form-container h2 {
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.coffee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.form-input,
+.form-textarea {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.coffee-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 15px;
+}
+
+.coffee-btn {
+  width: 50px;
+  height: 50px;
+  border: none;
+  background: #6366f1;
+  color: white;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coffee-btn:hover:not(:disabled) {
+  background: #4f46e5;
+  transform: scale(1.1);
+}
+
+.coffee-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.coffee-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 2rem;
+}
+
+.coffee-icon {
+  font-size: 3rem;
+}
+
+.coffee-count {
+  font-weight: bold;
+  color: #333;
+}
+
+.total-amount {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #6366f1;
+  padding: 15px;
+  background: #f0f0ff;
+  border-radius: 10px;
+}
+
+.submit-btn {
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .coffee-form-container {
+    padding: 20px;
+  }
+
+  .coffee-selector {
+    gap: 15px;
+  }
+
+  .coffee-icon {
+    font-size: 2rem;
+  }
+
+  .coffee-display {
+    font-size: 1.5rem;
+  }
+}
