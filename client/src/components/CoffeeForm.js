@@ -8,6 +8,7 @@ const CoffeeForm = ({ onPaymentSuccess }) => {
   const [loading, setLoading] = useState(false);
 
   const COFFEE_PRICE = 50; // ₹50 per coffee
+  const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
   const loadRazorpayScript = () => {
     return new Promise((resolve) => {
@@ -35,11 +36,11 @@ const CoffeeForm = ({ onPaymentSuccess }) => {
       const amount = coffees * COFFEE_PRICE;
 
       // Get Razorpay key
-      const configResponse = await fetch('http://localhost:5000/api/config/razorpay');
+      const configResponse = await fetch(`${API_URL}/api/config/razorpay`);
       const { key } = await configResponse.json();
 
       // Create order
-      const orderResponse = await fetch('http://localhost:5000/api/create-order', {
+      const orderResponse = await fetch(`${API_URL}/api/create-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount, name, message }),
@@ -58,7 +59,7 @@ const CoffeeForm = ({ onPaymentSuccess }) => {
         handler: async function (response) {
           try {
             // Verify payment
-            const verifyResponse = await fetch('http://localhost:5000/api/verify-payment', {
+            const verifyResponse = await fetch(`${API_URL}/api/verify-payment`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
