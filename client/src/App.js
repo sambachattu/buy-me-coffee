@@ -3,6 +3,7 @@ import './App.css';
 import CoffeeForm from './components/CoffeeForm';
 import DonationList from './components/DonationList';
 import Stats from './components/Stats';
+import { API_BASE_URL } from './config';
 
 function App() {
   const [donations, setDonations] = useState([]);
@@ -10,7 +11,7 @@ function App() {
 
   const fetchDonations = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/donations');
+      const response = await fetch(`${API_BASE_URL}/donations`);
       const data = await response.json();
       setDonations(data);
     } catch (error) {
@@ -20,7 +21,7 @@ function App() {
 
   const fetchStats = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/stats');
+      const response = await fetch(`${API_BASE_URL}/stats`);
       const data = await response.json();
       setStats(data);
     } catch (error) {
