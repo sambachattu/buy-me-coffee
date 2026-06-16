@@ -4,13 +4,15 @@ import CoffeeForm from './components/CoffeeForm';
 import DonationList from './components/DonationList';
 import Stats from './components/Stats';
 
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
 function App() {
   const [donations, setDonations] = useState([]);
   const [stats, setStats] = useState({ totalAmount: 0, totalDonations: 0 });
 
   const fetchDonations = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/donations');
+      const response = await fetch(`${API_URL}/api/donations`);
       const data = await response.json();
       setDonations(data);
     } catch (error) {
@@ -20,7 +22,7 @@ function App() {
 
   const fetchStats = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/stats');
+      const response = await fetch(`${API_URL}/api/stats`);
       const data = await response.json();
       setStats(data);
     } catch (error) {
